@@ -1,0 +1,44 @@
+# Local settings, signing material and database backups
+.env
+.env.*
+!.env.example
+application-local.*
+application-*.local.*
+*.jks
+*.keystore
+*.mobileprovision
+*.p12
+*.p8
+*.pem
+*.key
+*.dump
+*.backup
+*.log
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Gradle
+.gradle/
+build/
+out/
+bin/
+*.class
+
+# Expo and Metro
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+coverage/
+/frontend/android/
+/frontend/ios/
+*.tsbuildinfo

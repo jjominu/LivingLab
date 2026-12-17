@@ -1,0 +1,233 @@
+{
+  "info": {
+    "name": "LivingLab local demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Find the demo truck",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/food-trucks/operating?minLat=37.56&maxLat=37.57&minLon=126.97&maxLon=126.99"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Find the demo truck', () => { const t=pm.response.json().find(t=>t.name==='리빙랩 예시 트럭'); pm.expect(t.latitude).to.eql(37.5665); pm.expect(t.longitude).to.eql(126.978); pm.variables.set('tid',t.id); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exclude distant trucks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/food-trucks/operating?minLat=35&maxLat=36&minLon=129&maxLon=130"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Exclude distant trucks', () => { pm.expect(pm.response.json().some(t=>t.name==='리빙랩 예시 트럭')).to.be.false; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Find the demo zone",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/zones/region?minLat=37.56&maxLat=37.57&minLon=126.97&maxLon=126.99"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Find the demo zone', () => { pm.expect(pm.response.json().some(z=>z.name==='리빙랩 예시 구역')).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read truck menu",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/menus?foodTruckId={{tid}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Read truck menu', () => { pm.expect(pm.response.json().some(m=>m.name==='버섯 타코')).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign up",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/users/signup",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"{{mail}}\", \"password\": \"{{passcode}}\", \"name\": \"Local check\", \"role\": \"CITIZEN\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('mail',pm.variables.replaceIn('{{$guid}}')+'@example.invalid'); pm.variables.set('passcode',pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Sign up', () => { pm.expect(pm.response.text()).to.include('회원가입 완료'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/users/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"{{mail}}\", \"password\": \"{{passcode}}\", \"name\": \"Local check\", \"role\": \"CITIZEN\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Sign in', () => { const u=pm.response.json().user; pm.expect(u.role).to.eql('CITIZEN'); pm.expect(u).not.to.have.property('password'); pm.variables.set('uid',u.id); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscribe",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/subscriptions/{{uid}}/{{tid}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Subscribe', () => { pm.expect(pm.response.json().active).to.be.true; pm.expect(pm.response.text()).not.to.include('password'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read subscriptions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/subscriptions/user/{{uid}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Read subscriptions', () => { const list=pm.response.json(); pm.expect(list).to.have.lengthOf(1); pm.expect(list[0].foodTruckName).to.eql('리빙랩 예시 트럭'); pm.expect(list[0].active).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unsubscribe",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/subscriptions/{{uid}}/{{tid}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Unsubscribe', () => { pm.expect(pm.response.text()).to.eql(''); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm removal",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/subscriptions/check/{{uid}}/{{tid}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Confirm removal', () => { pm.expect(pm.response.json()).to.be.false; });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

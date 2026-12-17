@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "LivingLab",
+    "slug": "foodtruck-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.foodtruckapp"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.anonymous.foodtruckapp"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "영업 위치 공유를 위해 현재 위치 정보가 필요합니다.",
+          "locationWhenInUsePermission": "주변 푸드트럭과 영업 구역을 찾기 위해 현재 위치를 사용합니다."
+        }
+      ]
+    ]
+  }
+}

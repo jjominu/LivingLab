@@ -1,0 +1,52 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.4'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'LivingLab'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	// ✅ Hibernate Spatial 지원
+	implementation 'org.hibernate.orm:hibernate-spatial:6.6.22.Final'
+	implementation 'org.hibernate.orm:hibernate-community-dialects:6.6.22.Final'
+
+	// ✅ PostgreSQL 드라이버
+	runtimeOnly 'org.postgresql:postgresql'
+
+	implementation 'org.springframework.security:spring-security-crypto'
+	testRuntimeOnly 'com.h2database:h2'
+
+	// ✅ 개발 도구 및 테스트
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
