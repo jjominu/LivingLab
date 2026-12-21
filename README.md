@@ -2,9 +2,28 @@
 
 **지금 이 근처에서 영업 중인 푸드트럭을 찾는 모바일 앱입니다.** 지도를 옮겨 트럭을 검색하고, 메뉴를 확인한 뒤 관심 있는 트럭을 구독할 수 있습니다. 사업자는 지도에서 영업 구역을 확인하고 영업을 시작하거나 종료합니다.
 
-2025년 팀 프로젝트의 [모바일 앱](frontend)과 [서버](backend)를 함께 살펴보고 로컬에서 실행할 수 있도록 정리했습니다.
+![React Native](https://img.shields.io/badge/React_Native-0.79-20232A?logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo_SDK-53-000020?logo=expo&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-6DB33F?logo=springboot&logoColor=white)
+![Java](https://img.shields.io/badge/Java-17-437291)
+![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-4169E1?logo=postgresql&logoColor=white)
 
-[주요 기여](#주요-기여) · [지도 검색 흐름](#지도-검색-흐름) · [로컬 실행](#로컬-실행) · [검증](#검증) · [원본 저장소](#원본-저장소)
+[실행 화면](#실행-화면) · [주요 기여](#주요-기여) · [지도 검색 흐름](#지도-검색-흐름) · [로컬 실행](#로컬-실행) · [검증](#검증) · [원본 저장소](#원본-저장소)
+
+| 항목 | 내용 |
+| --- | --- |
+| 프로젝트 | 2025년 팀 프로젝트 |
+| 담당 | 지도 기반 트럭 검색, 영업 위치와 상태 관리, 구독 |
+| 저장소 구성 | [모바일 앱](frontend)과 [서버](backend)를 함께 살펴보고 로컬에서 실행할 수 있도록 정리 |
+
+## 실행 화면
+
+| 주변 트럭 검색 | 트럭 상세와 메뉴 | 사업자 회원가입 |
+| :---: | :---: | :---: |
+| <img src="docs/images/truck-search.png" width="240" alt="지도 위의 푸드트럭 마커 3개와 거리가 표시된 영업 중인 트럭 목록"> | <img src="docs/images/truck-detail.png" width="240" alt="노을 분식 트럭의 영업 상태, 소개, 메뉴와 가격, 구독하기 버튼"> | <img src="docs/images/business-signup.png" width="240" alt="기존 사업자와 신규 창업자 중 하나를 고르는 회원가입 첫 단계"> |
+| 지도에 보이는 범위에서 영업 중인 트럭을 찾아 마커와 목록으로 보여 주고 현재 위치에서의 거리를 표시 | 마커에서 상세 화면을 열어 소개와 메뉴를 확인하고 구독 | 기존 사업자와 신규 창업자를 구분해 단계별로 입력 |
+
+<sub>iPhone 14 Pro에서 로컬 서버에 연결해 촬영했습니다. 트럭과 메뉴는 가상 데이터이고, 위치는 서울시청 부근으로 설정했습니다. 사업자 회원가입은 시연용 화면입니다.</sub>
 
 ## 주요 기여
 
@@ -113,6 +132,7 @@ postman collection run examples/LivingLab.postman_collection.json --no-report-ev
 ### 실행 범위
 
 - 사업자 가입·승인 화면은 시연용입니다. 사업자 영업 기능은 트럭이 연결된 계정이 필요합니다. 예제 SQL은 처음 실행할 때 사업자가 한 명이면 해당 계정에 트럭을 연결합니다.
+- 트럭 상세 화면의 주문 버튼은 화면만 있으며 주문 기능과 연결되어 있지 않습니다.
 - 장소 추천 서버와 실제 영업 데이터는 이 저장소에 포함되지 않습니다. 일부 화면에 예시 데이터가 남아 있습니다.
 - 로컬 학습용 프로젝트입니다. 사용자별 요청 권한 검증과 매출 집계 범위는 운영 환경에 맞게 보완해야 합니다.
 
